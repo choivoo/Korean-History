@@ -1,0 +1,4 @@
+// 녹화한 WebM 을 MP4(H.264/AAC)로 바꾼다: node scripts/to-mp4.mjs 입력.webm [내레이션.wav] — ffmpeg 필요
+import { spawnSync } from 'node:child_process'; import fs from 'node:fs';
+const [, , i, voice] = process.argv; if (!i || !fs.existsSync(i)) { console.error('쓰는 법: node scripts/to-mp4.mjs 입력.webm [내레이션.wav]'); process.exit(1); } const o = i.replace(/\.\w+$/, '') + '.mp4'; if (fs.existsSync(o)) { console.error('이미 있는 파일입니다: ' + o); process.exit(1); }
+const a = ['-i', i, ...(voice ? ['-i', voice, '-filter_complex', '[0:a][1:a]amix=inputs=2:duration=first[a]', '-map', '0:v', '-map', '[a]'] : []), '-c:v', 'libx264', '-crf', '18', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', o]; const r = spawnSync('ffmpeg', a, { stdio: 'inherit' }); if (r.error) console.error('ffmpeg 를 실행할 수 없습니다: ' + r.error.message); else if (!r.status) console.log('완료: ' + o); process.exit(r.status ?? 1);

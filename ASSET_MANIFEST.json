@@ -1,0 +1,1666 @@
+{
+ "generatedBy": "npm run manifest",
+ "license": "모든 3D 모델·텍스처·소리는 이 저장소의 코드로 생성했다. 예외는 fonts 와 mapData.",
+ "counts": {
+  "chapters": 42,
+  "scenes": 162,
+  "sceneSets": 43,
+  "mapScenes": 12,
+  "figures": 146,
+  "encyclopedia": 274,
+  "costumes": 82,
+  "props": 104,
+  "animationClips": 42,
+  "mapPlaces": 57,
+  "mapStates": 21,
+  "ambiences": 27
+ },
+ "thirdParty": {
+  "fonts": [
+   {
+    "name": "Noto Sans KR",
+    "license": "SIL OFL 1.1"
+   },
+   {
+    "name": "Noto Serif KR",
+    "license": "SIL OFL 1.1"
+   }
+  ],
+  "mapData": {
+   "name": "Natural Earth (world-atlas)",
+   "license": "Public Domain",
+   "file": "src/map/land.json"
+  },
+  "code": [
+   {
+    "name": "three.js",
+    "license": "MIT"
+   }
+  ]
+ },
+ "sceneSets": [
+  {
+   "id": "ambush",
+   "usedBy": [
+    "c23-cheoin",
+    "c30-uibyeong",
+    "c32-cheongsanri"
+   ]
+  },
+  {
+   "id": "assembly",
+   "usedBy": [
+    "c32-yunbonggil",
+    "c33-provisional",
+    "c35-vote",
+    "c40-testimony",
+    "c41-nobel",
+    "c42-vote",
+    "c42-heritage"
+   ]
+  },
+  {
+   "id": "battle",
+   "usedBy": [
+    "c14-salsu",
+    "c15-hwangsan",
+    "c20-unify",
+    "c21-gwiju",
+    "c29-donghak"
+   ]
+  },
+  {
+   "id": "capital",
+   "usedBy": [
+    "c12-seondeok",
+    "c16-wolji"
+   ]
+  },
+  {
+   "id": "cave",
+   "usedBy": [
+    "c01-cave"
+   ]
+  },
+  {
+   "id": "ceremony",
+   "usedBy": [
+    "c28-jongmyo",
+    "c30-hwangudan"
+   ]
+  },
+  {
+   "id": "civic",
+   "usedBy": [
+    "c23-coup",
+    "c29-gapsin",
+    "c29-press",
+    "c30-eulsa",
+    "c33-army",
+    "c35-government",
+    "c40-imf"
+   ]
+  },
+  {
+   "id": "cleanroom",
+   "usedBy": [
+    "c41-chip"
+   ]
+  },
+  {
+   "id": "courtyard",
+   "usedBy": [
+    "c22-women",
+    "c23-manjeok",
+    "c27-seowon",
+    "c27-saimdang"
+   ]
+  },
+  {
+   "id": "dolmenField",
+   "usedBy": [
+    "c03-dolmen"
+   ]
+  },
+  {
+   "id": "farm",
+   "usedBy": [
+    "c28-daedong",
+    "c31-land",
+    "c38-saemaul"
+   ]
+  },
+  {
+   "id": "fortress",
+   "usedBy": [
+    "c05-law",
+    "c05-fall",
+    "c10-jumong",
+    "c10-pyongyang",
+    "c11-hanseong",
+    "c12-hwarang",
+    "c14-ansi",
+    "c17-founding",
+    "c21-seohui",
+    "c22-myocheong",
+    "c23-ganghwa",
+    "c27-busanjin",
+    "c27-haengju",
+    "c27-namhan"
+   ]
+  },
+  {
+   "id": "grotto",
+   "usedBy": [
+    "c16-seokguram"
+   ]
+  },
+  {
+   "id": "hwaseong",
+   "usedBy": [
+    "c28-hwaseong"
+   ]
+  },
+  {
+   "id": "industry",
+   "usedBy": [
+    "c38-export",
+    "c38-road",
+    "c38-steel",
+    "c38-ship"
+   ]
+  },
+  {
+   "id": "launch",
+   "usedBy": [
+    "c42-nuri"
+   ]
+  },
+  {
+   "id": "map",
+   "usedBy": [
+    "c05-map",
+    "c09-map",
+    "c10-gwangmap",
+    "c14-han",
+    "c15-map",
+    "c18-map",
+    "c19-map",
+    "c26-north",
+    "c27-imjinmap",
+    "c33-route",
+    "c34-line",
+    "c36-map"
+   ]
+  },
+  {
+   "id": "market",
+   "usedBy": [
+    "c28-market",
+    "c28-commoners"
+   ]
+  },
+  {
+   "id": "mine",
+   "usedBy": [
+    "c31-forced"
+   ]
+  },
+  {
+   "id": "observatory",
+   "usedBy": [
+    "c26-science"
+   ]
+  },
+  {
+   "id": "oldcity",
+   "usedBy": [
+    "c25-hanyang"
+   ]
+  },
+  {
+   "id": "palace",
+   "usedBy": [
+    "c11-geunchogo",
+    "c11-muryeong",
+    "c13-gayageum",
+    "c17-sanggyeong",
+    "c19-gungye",
+    "c20-wanggeon",
+    "c21-gwangjong",
+    "c24-gongmin",
+    "c25-founding",
+    "c26-gyeongguk",
+    "c28-yeongjo",
+    "c30-fall"
+   ]
+  },
+  {
+   "id": "paleoRiver",
+   "usedBy": [
+    "c01-jeongok",
+    "c01-hunt"
+   ]
+  },
+  {
+   "id": "petroglyph",
+   "usedBy": [
+    "c02-bangu"
+   ]
+  },
+  {
+   "id": "port",
+   "usedBy": [
+    "c04-neukdo",
+    "c13-iron",
+    "c16-jangbogo",
+    "c21-byeokrando",
+    "c29-open"
+   ]
+  },
+  {
+   "id": "procession",
+   "usedBy": [
+    "c25-wihwado",
+    "c28-procession"
+   ]
+  },
+  {
+   "id": "rally",
+   "usedBy": [
+    "c28-sedo",
+    "c30-manmin",
+    "c32-samil",
+    "c32-yugwansun",
+    "c34-liberation",
+    "c39-april",
+    "c39-gwangju",
+    "c39-june",
+    "c41-candle",
+    "c41-constitution",
+    "c42-olympic"
+   ]
+  },
+  {
+   "id": "ritual",
+   "usedBy": [
+    "c05-dangun",
+    "c06-yeonggo",
+    "c08-mucheon",
+    "c09-sodo",
+    "c12-saro"
+   ]
+  },
+  {
+   "id": "seaBattle",
+   "usedBy": [
+    "c24-jinpo",
+    "c27-hansan",
+    "c27-myeongnyang"
+   ]
+  },
+  {
+   "id": "seoul",
+   "usedBy": [
+    "c42-seoul"
+   ]
+  },
+  {
+   "id": "smithy",
+   "usedBy": [
+    "c03-bronze",
+    "c04-iron"
+   ]
+  },
+  {
+   "id": "stadium",
+   "usedBy": [
+    "c40-olympic",
+    "c40-worldcup"
+   ]
+  },
+  {
+   "id": "stage",
+   "usedBy": [
+    "c41-kculture"
+   ]
+  },
+  {
+   "id": "station",
+   "usedBy": [
+    "c31-station",
+    "c41-ktx"
+   ]
+  },
+  {
+   "id": "stele",
+   "usedBy": [
+    "c10-stele"
+   ]
+  },
+  {
+   "id": "street",
+   "usedBy": [
+    "c30-tram",
+    "c32-students",
+    "c41-covid"
+   ]
+  },
+  {
+   "id": "study",
+   "usedBy": [
+    "c18-choechiwon",
+    "c22-samguksagi",
+    "c26-jiphyeonjeon",
+    "c26-hunmin",
+    "c28-gyujanggak",
+    "c28-silhak",
+    "c29-gabo",
+    "c31-hangeul"
+   ]
+  },
+  {
+   "id": "temple",
+   "usedBy": [
+    "c11-mireuk",
+    "c12-ichadon",
+    "c12-hwangnyong",
+    "c16-bulguksa",
+    "c16-bell"
+   ]
+  },
+  {
+   "id": "tidal",
+   "usedBy": [
+    "c42-tidal"
+   ]
+  },
+  {
+   "id": "tomb",
+   "usedBy": [
+    "c10-tomb"
+   ]
+  },
+  {
+   "id": "village",
+   "usedBy": [
+    "c02-osanri",
+    "c02-amsa",
+    "c03-songguk",
+    "c06-horse",
+    "c07-sea",
+    "c09-rice",
+    "c18-village",
+    "c19-revolt",
+    "c24-cotton",
+    "c35-jeju"
+   ]
+  },
+  {
+   "id": "war",
+   "usedBy": [
+    "c29-school",
+    "c36-june",
+    "c36-heungnam",
+    "c36-armistice",
+    "c37-ruins",
+    "c37-tent"
+   ]
+  },
+  {
+   "id": "workshop",
+   "usedBy": [
+    "c11-incense",
+    "c22-celadon",
+    "c23-tripitaka",
+    "c24-jikji"
+   ]
+  }
+ ],
+ "costumes": [
+  {
+   "id": "paleoM",
+   "label": "구석기 가죽옷(남) — 추정",
+   "from": null,
+   "to": -8000,
+   "note": "의복 유물이 남지 않아 민족지 자료에 근거한 추정"
+  },
+  {
+   "id": "paleoF",
+   "label": "구석기 가죽옷(여) — 추정",
+   "from": null,
+   "to": -8000
+  },
+  {
+   "id": "neoM",
+   "label": "신석기 삼베·가죽옷(남) — 추정",
+   "from": -8000,
+   "to": -1500,
+   "note": "가락바퀴·뼈바늘 출토로 직물옷이 확인되나 형태는 추정"
+  },
+  {
+   "id": "neoF",
+   "label": "신석기 삼베옷(여) — 추정",
+   "from": -8000,
+   "to": -1500
+  },
+  {
+   "id": "bronzeM",
+   "label": "청동기 삼베옷(남) — 추정",
+   "from": -1800,
+   "to": -100
+  },
+  {
+   "id": "bronzeF",
+   "label": "청동기 삼베옷(여) — 추정",
+   "from": -1800,
+   "to": -100
+  },
+  {
+   "id": "chief",
+   "label": "족장·제사장 — 추정",
+   "from": -1500,
+   "to": 300
+  },
+  {
+   "id": "dangun",
+   "label": "단군 — 신화의 상징적 형상",
+   "from": -2400,
+   "to": -100,
+   "note": "신화적 인물의 상징 표현"
+  },
+  {
+   "id": "warriorOld",
+   "label": "고대 전사(찰갑) — 추정",
+   "from": -1000,
+   "to": 350
+  },
+  {
+   "id": "folkM",
+   "label": "삼국 백성(남): 저고리·바지",
+   "from": -300,
+   "to": 700,
+   "note": "고분벽화의 유(저고리)·고(바지) 구성"
+  },
+  {
+   "id": "folkF",
+   "label": "삼국 백성(여): 저고리·주름치마",
+   "from": -300,
+   "to": 700
+  },
+  {
+   "id": "folkM700",
+   "label": "통일신라·발해 백성(남)",
+   "from": 676,
+   "to": 936
+  },
+  {
+   "id": "folkF700",
+   "label": "통일신라·발해 백성(여)",
+   "from": 676,
+   "to": 936
+  },
+  {
+   "id": "goguM",
+   "label": "고구려 무사: 조우관·점무늬 옷",
+   "from": -37,
+   "to": 700,
+   "note": "무용총 벽화의 점무늬 의복과 조우관"
+  },
+  {
+   "id": "goguF",
+   "label": "고구려 여인: 색동 주름치마",
+   "from": -37,
+   "to": 700,
+   "note": "수산리 벽화의 색동 치마"
+  },
+  {
+   "id": "goguKing",
+   "label": "고구려 왕: 백라관·금장식",
+   "from": -37,
+   "to": 700,
+   "note": "《구당서》의 오채복·백라관 기록을 바탕으로 한 추정"
+  },
+  {
+   "id": "goguCav",
+   "label": "고구려 개마무사",
+   "from": 200,
+   "to": 700
+  },
+  {
+   "id": "soldierAnc",
+   "label": "삼국~후삼국 병사",
+   "from": -37,
+   "to": 936
+  },
+  {
+   "id": "baekKing",
+   "label": "백제 왕: 자색 대수포·오라관",
+   "from": -18,
+   "to": 663,
+   "note": "《구당서》 백제 왕 복식(자색 소매 큰 포, 오라관) 기록"
+  },
+  {
+   "id": "sillaKing",
+   "label": "신라 왕: 금관(의례용)",
+   "from": 350,
+   "to": 935,
+   "note": "금관의 실제 착용 여부에는 논쟁이 있음"
+  },
+  {
+   "id": "sillaQueen",
+   "label": "신라 여왕: 금관(의례용)",
+   "from": 350,
+   "to": 935,
+   "note": "얼굴·복식은 추정"
+  },
+  {
+   "id": "hwarang",
+   "label": "화랑·낭도",
+   "from": 540,
+   "to": 935
+  },
+  {
+   "id": "officialAnc",
+   "label": "관리: 복두·단령",
+   "from": 500,
+   "to": 1392,
+   "note": "당제 복두·단령 수용 이후"
+  },
+  {
+   "id": "noblewomanU",
+   "label": "통일신라·발해 귀부인",
+   "from": 650,
+   "to": 1000
+  },
+  {
+   "id": "monk",
+   "label": "승려: 장삼·가사",
+   "from": 372,
+   "to": 1900
+  },
+  {
+   "id": "goryeoKing",
+   "label": "고려 왕: 복두·황포",
+   "from": 918,
+   "to": 1392,
+   "note": "《고려도경》의 담황포 기록 참고"
+  },
+  {
+   "id": "goryeoM",
+   "label": "고려 백성(남): 백저포",
+   "from": 900,
+   "to": 1392,
+   "note": "《고려도경》의 백저포 기록"
+  },
+  {
+   "id": "goryeoF",
+   "label": "고려 여인: 백저 저고리·치마",
+   "from": 900,
+   "to": 1392
+  },
+  {
+   "id": "soldierGor",
+   "label": "고려 병사: 두정·찰갑",
+   "from": 918,
+   "to": 1392
+  },
+  {
+   "id": "generalGor",
+   "label": "고려 장수",
+   "from": 918,
+   "to": 1392
+  },
+  {
+   "id": "mongol",
+   "label": "몽골 병사",
+   "from": 1200,
+   "to": 1392
+  },
+  {
+   "id": "joKing",
+   "label": "조선 왕: 익선관·홍룡포",
+   "from": 1392,
+   "to": 1897,
+   "note": "곤룡포·익선관은 《세종실록》·국조오례의 기준"
+  },
+  {
+   "id": "taejo",
+   "label": "태조: 청룡포",
+   "from": 1392,
+   "to": 1408,
+   "note": "전주 경기전 태조 어진의 청색 곤룡포"
+  },
+  {
+   "id": "joOfficial",
+   "label": "조선 문무관: 사모·단령·흉배",
+   "from": 1392,
+   "to": 1900,
+   "note": "흉배 제도는 1454년(단종 2) 시행"
+  },
+  {
+   "id": "joOfficialE",
+   "label": "조선 초기 관원: 흉배 없는 단령",
+   "from": 1392,
+   "to": 1453
+  },
+  {
+   "id": "seonbi",
+   "label": "선비: 갓·도포",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "seonbiSit",
+   "label": "선비(좌상): 정자관",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "student",
+   "label": "유생·학동",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "farmerM",
+   "label": "농민(남): 바지저고리",
+   "from": 1392,
+   "to": 1945
+  },
+  {
+   "id": "farmerF",
+   "label": "백성(여): 치마저고리",
+   "from": 1392,
+   "to": 1945
+  },
+  {
+   "id": "ladyJ",
+   "label": "양반가 여인: 당의·치마",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "queenJ",
+   "label": "왕비: 원삼·큰머리",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "girlJ",
+   "label": "아이: 색동 저고리",
+   "from": 1392,
+   "to": 1945
+  },
+  {
+   "id": "boyJ",
+   "label": "아이: 바지저고리",
+   "from": 1392,
+   "to": 1945
+  },
+  {
+   "id": "merchantJ",
+   "label": "보부상·상인: 패랭이",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "artisanJ",
+   "label": "장인",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "soldierJ",
+   "label": "조선 병사: 벙거지·전복",
+   "from": 1392,
+   "to": 1894
+  },
+  {
+   "id": "generalJ",
+   "label": "조선 장수: 두정갑",
+   "from": 1392,
+   "to": 1894,
+   "note": "두정갑"
+  },
+  {
+   "id": "yisunsin",
+   "label": "이순신: 구군복(추정 복원)",
+   "from": 1580,
+   "to": 1598,
+   "note": "실제 초상이 전하지 않음"
+  },
+  {
+   "id": "japSoldier",
+   "label": "임진왜란기 일본군(아시가루)",
+   "from": 1580,
+   "to": 1600
+  },
+  {
+   "id": "qing",
+   "label": "청(후금) 병사",
+   "from": 1600,
+   "to": 1800
+  },
+  {
+   "id": "donghak",
+   "label": "동학농민군",
+   "from": 1890,
+   "to": 1896
+  },
+  {
+   "id": "shaman",
+   "label": "무당: 굿 의복",
+   "from": 1392,
+   "to": 1945
+  },
+  {
+   "id": "gojongE",
+   "label": "고종 황제: 황룡포",
+   "from": 1897,
+   "to": 1919
+  },
+  {
+   "id": "soldierE",
+   "label": "대한제국 군인",
+   "from": 1895,
+   "to": 1910
+  },
+  {
+   "id": "westM",
+   "label": "양복 차림 남성",
+   "from": 1882,
+   "to": 1945
+  },
+  {
+   "id": "modernHanF",
+   "label": "신여성·여학생: 짧은 치마 저고리",
+   "from": 1895,
+   "to": 1960
+  },
+  {
+   "id": "studentM",
+   "label": "교복 학생(남)",
+   "from": 1900,
+   "to": 1972
+  },
+  {
+   "id": "studentF",
+   "label": "교복 학생(여)",
+   "from": 1945,
+   "to": 1985
+  },
+  {
+   "id": "japPolice",
+   "label": "일제 군경",
+   "from": 1905,
+   "to": 1945
+  },
+  {
+   "id": "indep",
+   "label": "독립군",
+   "from": 1907,
+   "to": 1945
+  },
+  {
+   "id": "kapo",
+   "label": "광복군",
+   "from": 1919,
+   "to": 1945
+  },
+  {
+   "id": "laborer",
+   "label": "노동자",
+   "from": 1920,
+   "to": 1970
+  },
+  {
+   "id": "soldierK",
+   "label": "국군·유엔군(전쟁기)",
+   "from": 1946,
+   "to": 1980
+  },
+  {
+   "id": "refugeeM",
+   "label": "피란민(남)",
+   "from": 1945,
+   "to": 1960
+  },
+  {
+   "id": "refugeeF",
+   "label": "피란민(여)",
+   "from": 1945,
+   "to": 1960
+  },
+  {
+   "id": "worker70",
+   "label": "공장 노동자",
+   "from": 1960,
+   "to": 1999
+  },
+  {
+   "id": "hardhat",
+   "label": "건설·중공업 노동자",
+   "from": 1955,
+   "to": null
+  },
+  {
+   "id": "citizen6070",
+   "label": "시민(1950~80년대)",
+   "from": 1950,
+   "to": 1985
+  },
+  {
+   "id": "suit",
+   "label": "정장 차림",
+   "from": 1945,
+   "to": null
+  },
+  {
+   "id": "student80",
+   "label": "대학생·시민(1980~90년대)",
+   "from": 1980,
+   "to": 1999
+  },
+  {
+   "id": "modern",
+   "label": "현대 시민",
+   "from": 1998,
+   "to": null
+  },
+  {
+   "id": "modernChild",
+   "label": "현대 어린이",
+   "from": 1990,
+   "to": null
+  },
+  {
+   "id": "redfan",
+   "label": "붉은 티셔츠 응원단",
+   "from": 2002,
+   "to": 2026
+  },
+  {
+   "id": "scientist",
+   "label": "연구자: 실험복",
+   "from": 1960,
+   "to": null
+  },
+  {
+   "id": "cleanroom",
+   "label": "클린룸 방진복",
+   "from": 1983,
+   "to": null
+  },
+  {
+   "id": "idol",
+   "label": "무대 의상",
+   "from": 1996,
+   "to": null
+  },
+  {
+   "id": "winter",
+   "label": "겨울 외투 시민",
+   "from": 2000,
+   "to": null
+  },
+  {
+   "id": "khitan",
+   "label": "거란 군사 — 북방 기마 복식으로 추정",
+   "from": 907,
+   "to": 1125
+  },
+  {
+   "id": "modernHanM",
+   "label": "두루마기 차림 남성",
+   "from": 1895,
+   "to": 1960
+  },
+  {
+   "id": "hanbokF",
+   "label": "한복 차림 여성",
+   "from": 1945,
+   "to": null
+  },
+  {
+   "id": "riot80",
+   "label": "시위 진압 경찰(단순화)",
+   "from": 1980,
+   "to": 1995
+  }
+ ],
+ "props": [
+  {
+   "id": "hammer",
+   "label": "망치",
+   "from": -900,
+   "to": null
+  },
+  {
+   "id": "handaxe",
+   "label": "주먹도끼",
+   "from": null,
+   "to": -8000
+  },
+  {
+   "id": "stoneCore",
+   "label": "몸돌",
+   "from": null,
+   "to": -3000
+  },
+  {
+   "id": "flakes",
+   "label": "격지 무더기",
+   "from": null,
+   "to": -1000
+  },
+  {
+   "id": "campfire",
+   "label": "화덕(돌 두른 모닥불)",
+   "from": null,
+   "to": 1960
+  },
+  {
+   "id": "woodSpear",
+   "label": "창(나무·슴베찌르개)",
+   "from": null,
+   "to": -1000
+  },
+  {
+   "id": "hideRack",
+   "label": "가죽 말리는 틀",
+   "from": null,
+   "to": 300
+  },
+  {
+   "id": "combPot",
+   "label": "빗살무늬토기",
+   "from": -5500,
+   "to": -1300
+  },
+  {
+   "id": "combPotSet",
+   "label": "모래에 꽂은 빗살무늬토기들",
+   "from": -5500,
+   "to": -1300
+  },
+  {
+   "id": "grindstone",
+   "label": "갈돌과 갈판",
+   "from": -6000,
+   "to": -500
+  },
+  {
+   "id": "fishnet",
+   "label": "그물 말리는 틀",
+   "from": -6000,
+   "to": 1970
+  },
+  {
+   "id": "dryFish",
+   "label": "생선 덕장",
+   "from": -6000,
+   "to": null
+  },
+  {
+   "id": "spindle",
+   "label": "가락바퀴",
+   "from": -6000,
+   "to": -300
+  },
+  {
+   "id": "basket",
+   "label": "바구니",
+   "from": -5000,
+   "to": null
+  },
+  {
+   "id": "basketFull",
+   "label": "곡식 담은 바구니",
+   "from": -5000,
+   "to": null
+  },
+  {
+   "id": "plainPot",
+   "label": "민무늬토기·덧띠토기",
+   "from": -1500,
+   "to": 0
+  },
+  {
+   "id": "bipaDagger",
+   "label": "비파형동검",
+   "from": -1000,
+   "to": -300
+  },
+  {
+   "id": "sehyeongDagger",
+   "label": "세형동검",
+   "from": -400,
+   "to": 50
+  },
+  {
+   "id": "bronzeMirror",
+   "label": "잔무늬거울",
+   "from": -400,
+   "to": 0
+  },
+  {
+   "id": "bronzeBell",
+   "label": "팔주령(청동방울)",
+   "from": -400,
+   "to": 0
+  },
+  {
+   "id": "casting",
+   "label": "거푸집과 도가니",
+   "from": -900,
+   "to": 1960
+  },
+  {
+   "id": "furnace",
+   "label": "제철로",
+   "from": -300,
+   "to": 1500
+  },
+  {
+   "id": "anvil",
+   "label": "모루와 쇠덩이",
+   "from": -300,
+   "to": null
+  },
+  {
+   "id": "ironBars",
+   "label": "덩이쇠(철정)",
+   "from": -100,
+   "to": 600
+  },
+  {
+   "id": "hoeTool",
+   "label": "괭이·호미류",
+   "from": -1500,
+   "to": null
+  },
+  {
+   "id": "sickle",
+   "label": "낫",
+   "from": -300,
+   "to": null
+  },
+  {
+   "id": "plough",
+   "label": "쟁기",
+   "from": 300,
+   "to": 1970
+  },
+  {
+   "id": "jar",
+   "label": "항아리(경질토기)",
+   "from": 0,
+   "to": 1400
+  },
+  {
+   "id": "onggi",
+   "label": "옹기 항아리",
+   "from": 1400,
+   "to": null
+  },
+  {
+   "id": "jangdok",
+   "label": "장독대",
+   "from": 1400,
+   "to": null
+  },
+  {
+   "id": "spear",
+   "label": "창",
+   "from": -300,
+   "to": 1900
+  },
+  {
+   "id": "sword",
+   "label": "환두대도·칼",
+   "from": -200,
+   "to": 1900
+  },
+  {
+   "id": "shield",
+   "label": "방패",
+   "from": -500,
+   "to": 1600
+  },
+  {
+   "id": "bow",
+   "label": "각궁",
+   "from": -1500,
+   "to": 1900
+  },
+  {
+   "id": "flagpole",
+   "label": "깃발",
+   "from": -1500,
+   "to": 1910
+  },
+  {
+   "id": "cannon",
+   "label": "화포(총통)",
+   "from": 1377,
+   "to": 1894
+  },
+  {
+   "id": "singijeon",
+   "label": "신기전 화차",
+   "from": 1448,
+   "to": 1600
+  },
+  {
+   "id": "rifle",
+   "label": "소총",
+   "from": 1880,
+   "to": 1960
+  },
+  {
+   "id": "matchlock",
+   "label": "조총",
+   "from": 1550,
+   "to": 1894
+  },
+  {
+   "id": "jukchang",
+   "label": "죽창",
+   "from": 1590,
+   "to": 1900
+  },
+  {
+   "id": "drum",
+   "label": "북",
+   "from": -500,
+   "to": null
+  },
+  {
+   "id": "altar",
+   "label": "제단과 제물",
+   "from": -2400,
+   "to": null
+  },
+  {
+   "id": "incense",
+   "label": "금동대향로",
+   "from": 500,
+   "to": 660
+  },
+  {
+   "id": "bell",
+   "label": "성덕대왕신종 계열 범종",
+   "from": 700,
+   "to": null
+  },
+  {
+   "id": "celadonVase",
+   "label": "청자 상감 매병",
+   "from": 1100,
+   "to": 1400
+  },
+  {
+   "id": "celadonSet",
+   "label": "청자 그릇들",
+   "from": 950,
+   "to": 1400
+  },
+  {
+   "id": "moonJar",
+   "label": "백자 달항아리",
+   "from": 1650,
+   "to": 1800
+  },
+  {
+   "id": "kiln",
+   "label": "오름가마",
+   "from": 600,
+   "to": 1900
+  },
+  {
+   "id": "potWheel",
+   "label": "물레",
+   "from": 300,
+   "to": null
+  },
+  {
+   "id": "woodblock",
+   "label": "목판",
+   "from": 700,
+   "to": 1945
+  },
+  {
+   "id": "blockShelf",
+   "label": "대장경 판가",
+   "from": 1230,
+   "to": null
+  },
+  {
+   "id": "typeCase",
+   "label": "금속활자판",
+   "from": 1230,
+   "to": 1900
+  },
+  {
+   "id": "books",
+   "label": "서책",
+   "from": 700,
+   "to": null
+  },
+  {
+   "id": "desk",
+   "label": "서안(책상)",
+   "from": 700,
+   "to": 1950
+  },
+  {
+   "id": "brush",
+   "label": "붓",
+   "from": -100,
+   "to": 1950
+  },
+  {
+   "id": "hunminBook",
+   "label": "훈민정음 해례본",
+   "from": 1446,
+   "to": null
+  },
+  {
+   "id": "sundial",
+   "label": "앙부일구(해시계)",
+   "from": 1434,
+   "to": 1910
+  },
+  {
+   "id": "raingauge",
+   "label": "측우기",
+   "from": 1441,
+   "to": 1910
+  },
+  {
+   "id": "armillary",
+   "label": "혼천의",
+   "from": 1433,
+   "to": 1910
+  },
+  {
+   "id": "waterclock",
+   "label": "자격루(물시계)",
+   "from": 1434,
+   "to": 1600
+  },
+  {
+   "id": "ironBuddha",
+   "label": "석불 좌상",
+   "from": 500,
+   "to": 1400
+  },
+  {
+   "id": "goldBuddha",
+   "label": "금동불 좌상",
+   "from": 500,
+   "to": null
+  },
+  {
+   "id": "lantern",
+   "label": "석등",
+   "from": 600,
+   "to": null
+  },
+  {
+   "id": "paperLantern",
+   "label": "연등·청사초롱",
+   "from": 550,
+   "to": null
+  },
+  {
+   "id": "throne",
+   "label": "어좌",
+   "from": 300,
+   "to": 1910
+  },
+  {
+   "id": "irworobong",
+   "label": "일월오봉도 병풍",
+   "from": 1392,
+   "to": 1910
+  },
+  {
+   "id": "screenFold",
+   "label": "병풍",
+   "from": 700,
+   "to": null
+  },
+  {
+   "id": "jige",
+   "label": "지게",
+   "from": 600,
+   "to": 1980
+  },
+  {
+   "id": "stall",
+   "label": "저자 좌판",
+   "from": 300,
+   "to": 1970
+  },
+  {
+   "id": "well",
+   "label": "우물",
+   "from": -500,
+   "to": null
+  },
+  {
+   "id": "mortar",
+   "label": "절구",
+   "from": -300,
+   "to": null
+  },
+  {
+   "id": "loom",
+   "label": "베틀",
+   "from": 100,
+   "to": 1960
+  },
+  {
+   "id": "cart",
+   "label": "우마차",
+   "from": 300,
+   "to": 1970
+  },
+  {
+   "id": "sacks",
+   "label": "곡식 섬(가마니)",
+   "from": -200,
+   "to": 1980
+  },
+  {
+   "id": "palanquin",
+   "label": "가마",
+   "from": 600,
+   "to": 1920
+  },
+  {
+   "id": "lowTable",
+   "label": "소반과 음식",
+   "from": 300,
+   "to": null
+  },
+  {
+   "id": "jang",
+   "label": "장승",
+   "from": 700,
+   "to": null
+  },
+  {
+   "id": "sotdae",
+   "label": "솟대",
+   "from": -500,
+   "to": null
+  },
+  {
+   "id": "beacon",
+   "label": "봉수대",
+   "from": 1149,
+   "to": 1895
+  },
+  {
+   "id": "streetlamp",
+   "label": "가로등",
+   "from": 1900,
+   "to": null
+  },
+  {
+   "id": "utilityPole",
+   "label": "전신주",
+   "from": 1887,
+   "to": null
+  },
+  {
+   "id": "press",
+   "label": "인쇄기",
+   "from": 1883,
+   "to": 1960
+  },
+  {
+   "id": "phoneOld",
+   "label": "벽걸이 전화",
+   "from": 1896,
+   "to": 1960
+  },
+  {
+   "id": "radio",
+   "label": "라디오",
+   "from": 1927,
+   "to": 1985
+  },
+  {
+   "id": "sewing",
+   "label": "재봉틀 작업대",
+   "from": 1910,
+   "to": null
+  },
+  {
+   "id": "schoolDesk",
+   "label": "책걸상",
+   "from": 1895,
+   "to": null
+  },
+  {
+   "id": "computer",
+   "label": "개인용 컴퓨터",
+   "from": 1985,
+   "to": 2012
+  },
+  {
+   "id": "tv",
+   "label": "흑백 텔레비전",
+   "from": 1956,
+   "to": 1985
+  },
+  {
+   "id": "placard",
+   "label": "손팻말",
+   "from": 1945,
+   "to": null
+  },
+  {
+   "id": "taegukgi",
+   "label": "태극기",
+   "from": 1883,
+   "to": null
+  },
+  {
+   "id": "candle",
+   "label": "촛불",
+   "from": 1000,
+   "to": null
+  },
+  {
+   "id": "mic",
+   "label": "연단과 마이크",
+   "from": 1945,
+   "to": null
+  },
+  {
+   "id": "tent",
+   "label": "천막",
+   "from": 1940,
+   "to": null
+  },
+  {
+   "id": "bus",
+   "label": "버스",
+   "from": 1950,
+   "to": null
+  },
+  {
+   "id": "car",
+   "label": "승용차",
+   "from": 1960,
+   "to": null
+  },
+  {
+   "id": "truck",
+   "label": "군용 트럭",
+   "from": 1940,
+   "to": null
+  },
+  {
+   "id": "tank",
+   "label": "전차",
+   "from": 1940,
+   "to": 1980
+  },
+  {
+   "id": "tram",
+   "label": "노면전차",
+   "from": 1899,
+   "to": 1968
+  },
+  {
+   "id": "train",
+   "label": "증기기관차",
+   "from": 1899,
+   "to": 1967
+  },
+  {
+   "id": "ktx",
+   "label": "고속열차",
+   "from": 2004,
+   "to": null
+  },
+  {
+   "id": "satellite",
+   "label": "인공위성",
+   "from": 1992,
+   "to": null
+  },
+  {
+   "id": "robotArm",
+   "label": "산업용 로봇",
+   "from": 1985,
+   "to": null
+  },
+  {
+   "id": "chip",
+   "label": "반도체 웨이퍼",
+   "from": 1983,
+   "to": null
+  },
+  {
+   "id": "ballotBox",
+   "label": "투표함",
+   "from": 1948,
+   "to": null
+  }
+ ],
+ "architecture": [
+  "roof",
+  "hall",
+  "corridor",
+  "thatchedHouse",
+  "pitHouse",
+  "raisedStore",
+  "dolmen",
+  "wall",
+  "fortGate",
+  "palisade",
+  "pagoda",
+  "woodPagoda",
+  "cheomseongdae",
+  "modernBlock",
+  "westernHall"
+ ],
+ "ships": [
+  "dugout",
+  "ancient",
+  "trade",
+  "panokseon",
+  "geobukseon",
+  "atake",
+  "steamer",
+  "evac",
+  "container"
+ ],
+ "creatures": [
+  "horse",
+  "ox",
+  "deer",
+  "dog",
+  "mammoth"
+ ],
+ "animationClips": [
+  "idle",
+  "gongsu",
+  "talk",
+  "command",
+  "bow",
+  "deepbow",
+  "walk",
+  "stately",
+  "run",
+  "march",
+  "carry",
+  "headload",
+  "sit",
+  "sittalk",
+  "write",
+  "read",
+  "craft",
+  "knead",
+  "hammer",
+  "hoe",
+  "plant",
+  "reap",
+  "pull",
+  "row",
+  "bowshot",
+  "spear",
+  "guard",
+  "cheer",
+  "dance",
+  "kpop",
+  "drum",
+  "ride",
+  "ridebow",
+  "chair",
+  "desk",
+  "bench",
+  "wave",
+  "mourn",
+  "weary",
+  "crouchwarm",
+  "throwspear",
+  "net"
+ ],
+ "ambiences": [
+  "nature",
+  "wind",
+  "river",
+  "sea",
+  "fire",
+  "village",
+  "farm",
+  "forge",
+  "craft",
+  "festival",
+  "crowd",
+  "market",
+  "court",
+  "temple",
+  "room",
+  "cave",
+  "battle",
+  "seabattle",
+  "night",
+  "city",
+  "factory",
+  "lab",
+  "stadium",
+  "concert",
+  "launch",
+  "station",
+  "map"
+ ]
+}
