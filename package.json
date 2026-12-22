@@ -1,0 +1,32 @@
+{
+  "name": "project-korea-flow-of-history",
+  "version": "0.9.0",
+  "private": true,
+  "type": "module",
+  "description": "선사 시대부터 2026년까지의 한국사를 실시간 3D로 재현하는 다큐멘터리 엔진",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "validate": "tsx scripts/validate-data.ts",
+    "manifest": "tsx scripts/build-manifest.ts",
+    "map-data": "tsx scripts/extract-map.ts",
+    "build": "tsc --noEmit && tsx scripts/validate-data.ts && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-kr": "^5.3.2",
+    "@fontsource/noto-serif-kr": "^5.3.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "@types/topojson-client": "^3.1.5",
+    "topojson-client": "^3.1.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "world-atlas": "^2.0.2"
+  }
+}

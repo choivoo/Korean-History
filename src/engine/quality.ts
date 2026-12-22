@@ -1,0 +1,9 @@
+export type QName = 'low' | 'medium' | 'high' | 'ultra';
+export interface Quality { name: QName; pr: number; shadow: number; ao: boolean; dof: boolean; bloom: boolean; reflect: number; msaa: number; crowd: number; grass: number; trees: number; far: number; terrain: number; lod0: number; tex: number; precip: number }
+export const QUALITY: Record<QName, Quality> = {
+  low: { name: 'low', pr: 0.8, shadow: 1024, ao: false, dof: false, bloom: false, reflect: 0, msaa: 0, crowd: 0.35, grass: 0, trees: 0.35, far: 350, terrain: 0, lod0: 2, tex: 256, precip: 1200 },
+  medium: { name: 'medium', pr: 1, shadow: 2048, ao: true, dof: false, bloom: true, reflect: 0, msaa: 2, crowd: 0.65, grass: 5000, trees: 0.65, far: 900, terrain: 1, lod0: 4, tex: 512, precip: 3000 },
+  high: { name: 'high', pr: 1, shadow: 3072, ao: true, dof: true, bloom: true, reflect: 512, msaa: 4, crowd: 1, grass: 14000, trees: 1, far: 1800, terrain: 2, lod0: 7, tex: 512, precip: 5000 },
+  ultra: { name: 'ultra', pr: 1.5, shadow: 4096, ao: true, dof: true, bloom: true, reflect: 1024, msaa: 4, crowd: 1.35, grass: 30000, trees: 1.3, far: 3200, terrain: 3, lod0: 12, tex: 1024, precip: 8000 },
+};
+export function autoQuality(gl: WebGL2RenderingContext | null): QName { const ua = navigator.userAgent; const mobile = /Android|iPhone|iPad|Mobile/i.test(ua) || (navigator.maxTouchPoints > 1 && innerWidth < 1100); let r = ''; try { const e = gl?.getExtension('WEBGL_debug_renderer_info'); r = e ? String(gl!.getParameter(e.UNMASKED_RENDERER_WEBGL)) : ''; } catch { /* 정보 제공 안 함 */ } if (/SwiftShader|llvmpipe|Software/i.test(r)) return 'low'; if (mobile) return (navigator as { deviceMemory?: number }).deviceMemory! >= 6 ? 'medium' : 'low'; if (/RTX (30[6-9]|[4-9]0)|RX (6[7-9]|7|9)|M[1-9] (Pro|Max|Ultra)/i.test(r)) return 'high'; if (/Intel|UHD|Iris/i.test(r)) return 'low'; return 'medium'; }
