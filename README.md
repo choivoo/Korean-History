@@ -16,6 +16,8 @@ npm run preview    # http://localhost:4173
 npm test           # dist 를 헤드리스 크로미움으로 검사
 ```
 
+`VITE_WEB=1 npx vite build`는 글꼴을 Google Fonts에서 읽는 1.4MB짜리 묶음을 만듭니다. 파일 내려받기가 막힌 곳에 올리는 용도라 녹화 단추를 숨깁니다.
+
 `dist/`는 정적 파일이라 아무 웹 서버에나 올릴 수 있습니다. WebGL2를 지원하는 최신 Chrome, Edge, Safari, Firefox가 필요합니다. 음성은 브라우저의 한국어 음성(Web Speech)을 쓰며, 없으면 자막으로 진행합니다.
 
 ## 조작
