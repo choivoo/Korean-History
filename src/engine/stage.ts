@@ -1,0 +1,22 @@
+import * as THREE from 'three';
+import { G } from '../core/materials.ts';
+import { texConfig } from '../core/textures.ts';
+import { Post, GRADES } from './post.ts';
+import { QUALITY, autoQuality, type QName, type Quality } from './quality.ts';
+import { World } from './world.ts';
+import { Director } from './director.ts';
+import { SETS } from '../sets/index.ts';
+import type { Figure, SceneDef } from '../data/types.ts';
+/** 렌더러와 현재 장면을 소유한다. 다음 장면은 미리 만들고, 지난 장면은 즉시 해제한다. */
+export interface Loaded { def: SceneDef; world: World; dir: Director }
+const pause = () => new Promise<void>(r => setTimeout(r, 0));
+export async function buildScene(def: SceneDef, Q: Quality, figs: Figure[], renderer: THREE.WebGLRenderer): Promise<Loaded> { const w = new World(def, Q, figs); const set = SETS[def.set]; if (!set) throw new Error('세트 없음: ' + def.set); w.begin(); set(w, def.p ?? {}); if (!w.focus.has('main')) w.focusAt('main', [0, 0, 0], 20); await pause(); const cam = new THREE.PerspectiveCamera(40, 1.7, 0.3, 9000); cam.position.set(0, 10, 40); await w.finish(renderer, cam, pause); await pause(); return { def, world: w, dir: new Director(w, def) }; }
+export class Stage { r: THREE.WebGLRenderer; post: Post; Q: Quality; cur: Loaded | null = null; fade = 1; dynScale = 1; private ft = 16; private slow = 0; free: THREE.PerspectiveCamera | null = null; frames = 0; adaptive = true; lost = false;
+  constructor(public canvas: HTMLCanvasElement, q: QName | 'auto') { this.r = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }); this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFShadowMap; this.r.toneMapping = THREE.NoToneMapping; this.r.info.autoReset = false; const n = q === 'auto' ? autoQuality(this.r.getContext() as WebGL2RenderingContext) : q; this.Q = { ...QUALITY[n] }; texConfig.size = this.Q.tex; texConfig.aniso = n === 'low' ? 2 : 8; this.post = new Post(this.r, this.Q); canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; }); canvas.addEventListener('webglcontextrestored', () => { this.lost = false; }); }
+  async load(def: SceneDef, figs: Figure[]) { return buildScene(def, this.Q, figs, this.r); }
+  show(l: Loaded | null) { const o = this.cur; this.cur = l; if (l) { l.world.activate(); this.post.grade = GRADES[l.world.grade] ?? GRADES.neutral; } if (o && o !== l) { o.world.dispose(); this.r.renderLists.dispose(); } }
+  render(dt: number, beat: number, bt: number, dur: number, time: number, paused = false) { if (this.lost) return; const w = this.canvas.clientWidth || innerWidth, h = this.canvas.clientHeight || innerHeight; const pr = Math.min(devicePixelRatio, 2) * this.Q.pr * this.dynScale; const cap = Math.min(1, Math.sqrt((this.Q.name === 'ultra' ? 8.3e6 : 3.7e6) / (w * h * pr * pr))); const W = Math.round(w * pr * cap), H = Math.round(h * pr * cap); if (this.canvas.width !== W || this.canvas.height !== H) this.r.setSize(W, H, false); this.post.resize(W, H); const L = this.cur; this.r.info.reset(); if (!L) { this.r.setRenderTarget(null); this.r.setClearColor(0x0b0d0c); this.r.clear(); return; }
+    if (!paused) { G.uTime.value += dt; L.world.update(dt); } let cam = this.free; if (!cam) { L.dir.update(beat, bt, dur, time, w / h); cam = L.dir.cam; } else { cam.aspect = w / h; cam.updateProjectionMatrix(); } const sky = L.world.sky; const f = this.free ? cam.position : L.dir.look; const d = this.free ? 30 : L.dir.focus; sky.follow(f, Math.min(130, Math.max(this.Q.name === 'low' ? 14 : 9, Math.min(L.world.shadowR * 2.4, d * 0.95)))); sky.update(cam); for (const wt of L.world.waters) wt.render(this.r, L.world.scene, cam); this.post.exposure = sky.exposure; this.post.focus = L.dir.focus; this.post.aperture = this.free ? 0 : L.dir.aperture; this.post.aoStrength = 1; this.post.fade = this.fade; this.post.render(L.world.scene, cam, time); this.frames++; if (!paused && this.adaptive && dt > 0) { this.ft = this.ft * 0.95 + dt * 1000 * 0.05; if (this.ft > 30) { if (++this.slow > 90 && this.dynScale > 0.6) { this.dynScale -= 0.1; this.slow = 0; } } else if (this.ft < 18 && this.dynScale < 1) { if (--this.slow < -400) { this.dynScale = Math.min(1, this.dynScale + 0.1); this.slow = 0; } } } }
+  setQuality(q: QName) { this.Q = { ...QUALITY[q] }; texConfig.size = this.Q.tex; this.post.setQuality(this.Q); this.dynScale = 1; }
+  dispose() { this.show(null); this.post.dispose(); this.r.dispose(); }
+}

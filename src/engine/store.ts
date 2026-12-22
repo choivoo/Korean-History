@@ -1,0 +1,5 @@
+/** 로컬 저장소(IndexedDB). 계정·서버 없이 이 기기에만 남는다. 사용할 수 없는 환경이면 메모리로 대신한다. */
+const mem = new Map<string, unknown>(); let dbp: Promise<IDBDatabase | null> | null = null;
+const open = () => dbp ??= new Promise(res => { try { const q = indexedDB.open('project-korea', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => res(q.result); q.onerror = () => res(null); q.onblocked = () => res(null); } catch { res(null); } });
+export async function get<T>(k: string, d: T): Promise<T> { const db = await open(); if (!db) return (mem.get(k) as T) ?? d; return new Promise(res => { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result === undefined ? d : q.result as T); q.onerror = () => res(d); }); }
+export async function set(k: string, v: unknown): Promise<void> { mem.set(k, v); const db = await open(); if (!db) return; return new Promise(res => { const t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = () => res(); t.onerror = () => res(); }); }
